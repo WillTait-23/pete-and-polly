@@ -1,0 +1,24 @@
+name: Build and publish the game
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: true}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    env: {MODELS: /tmp/models}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: /tmp/models, key: voices-1}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install -q kokoro-onnx soundfile scipy fonttools brotli cairosvg
+      - run: python build/make.py site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: d
+        uses: actions/deploy-pages@v4
