@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pete and Polly's Tiny Lab</title>
+<meta name="description" content="A free science game for children. Build molecules, melt gold and ride a bubble with Pete and Polly Molecule. No adverts, nothing to buy, nothing collected.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+<meta name="theme-color" content="#4b3f86">
+<meta property="og:title" content="Pete and Polly's Tiny Lab"><meta property="og:description" content="A free science game for children. No adverts, nothing to buy."><meta property="og:image" content="icons/share.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="bar"><button id="back" class="round" aria-label="Back to the lab" hidden>&#8592;</button><h1 id="title"></h1><div id="score" aria-live="polite"></div><button id="say" class="round" aria-label="Hear it again" hidden>&#128266;</button></header>
+<main id="ui"></main>
+<div id="toast" role="status"></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;font:24px sans-serif">This game needs JavaScript switched on.</p></noscript>
+<script src="pp.js"></script><script src="data.js"></script><script src="game.js"></script>
+</body></html>
